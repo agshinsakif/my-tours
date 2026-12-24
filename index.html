@@ -30,11 +30,11 @@ function setDates() {
   viator.href = 'https://supplier.viator.com/bookings/search?travelDate=' + f(a) + '&travelEndDate=' + f(b) +
     '&sortBy=TRAVEL_DATE&pageNumber=1&pageSize=50&filterBy=CONFIRMED_BOOKING&filterBy=AMENDED_BOOKING';
   gyg.href = 'https://supplier.getyourguide.com/bookings?filter_products=1177162,1544486&managed_by=253431' +
-    '&filter_activity_date_from=' + f(a) + '&filter_activity_date_to=' + f(b);
+    '&filter_activity_date_from=' + f(a) + '&filter_activity_date_to=' + f(b) + '#bp7';
 }
 setDates();
-viator.addEventListener('click', setDates);
 gyg.addEventListener('click', setDates);
+viator.addEventListener('click', setDates);
 </script>
 </body>
 </html>
