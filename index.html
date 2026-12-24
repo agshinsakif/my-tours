@@ -16,21 +16,25 @@
 <h1>My Tours</h1>
 <div class="grid">
   <a id="viator" href="https://supplier.viator.com/">Viator<small>Budapest, next 7 days</small></a>
-  <a href="https://supplier.getyourguide.com/">GetYourGuide<small>No filter yet</small></a>
+  <a id="gyg" href="https://supplier.getyourguide.com/bookings">GetYourGuide<small>Budapest, next 7 days</small></a>
   <a href="https://www.guruwalk.com/">GuruWalk<small>No filter yet</small></a>
   <a href="https://www.freetour.com/">FreeTour<small>No filter yet</small></a>
 </div>
 <script>
-const link = document.getElementById('viator');
+const viator = document.getElementById('viator');
+const gyg = document.getElementById('gyg');
 function setDates() {
   const f = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const a = new Date(), b = new Date();
   b.setDate(b.getDate() + 6);
-  link.href = 'https://supplier.viator.com/bookings/search?travelDate=' + f(a) + '&travelEndDate=' + f(b) +
+  viator.href = 'https://supplier.viator.com/bookings/search?travelDate=' + f(a) + '&travelEndDate=' + f(b) +
     '&sortBy=TRAVEL_DATE&pageNumber=1&pageSize=50&filterBy=CONFIRMED_BOOKING&filterBy=AMENDED_BOOKING';
+  gyg.href = 'https://supplier.getyourguide.com/bookings?filter_products=1177162,1544486&managed_by=253431' +
+    '&filter_activity_date_from=' + f(a) + '&filter_activity_date_to=' + f(b);
 }
 setDates();
-link.addEventListener('click', setDates);
+viator.addEventListener('click', setDates);
+gyg.addEventListener('click', setDates);
 </script>
 </body>
 </html>
