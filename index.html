@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Tours</title>
+<style>
+  body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:24px;background:#f2f5f5;color:#123}
+  h1{font-size:26px;margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px}
+  a{display:flex;flex-direction:column;justify-content:center;min-height:120px;padding:14px;border-radius:18px;background:#0b5c5c;color:#fff;text-decoration:none;font-size:19px;font-weight:600}
+  small{font-weight:400;font-size:13px;margin-top:6px;opacity:.85}
+</style>
+</head>
+<body>
+<h1>My Tours</h1>
+<div class="grid">
+  <a id="viator" href="https://supplier.viator.com/">Viator<small>Budapest, next 7 days</small></a>
+  <a href="https://supplier.getyourguide.com/">GetYourGuide<small>No filter yet</small></a>
+  <a href="https://www.guruwalk.com/">GuruWalk<small>No filter yet</small></a>
+  <a href="https://www.freetour.com/">FreeTour<small>No filter yet</small></a>
+</div>
+<script>
+const link = document.getElementById('viator');
+function setDates() {
+  const f = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const a = new Date(), b = new Date();
+  b.setDate(b.getDate() + 6);
+  link.href = 'https://supplier.viator.com/bookings/search?travelDate=' + f(a) + '&travelEndDate=' + f(b) +
+    '&sortBy=TRAVEL_DATE&pageNumber=1&pageSize=50&filterBy=CONFIRMED_BOOKING&filterBy=AMENDED_BOOKING';
+}
+setDates();
+link.addEventListener('click', setDates);
+</script>
+</body>
+</html>
